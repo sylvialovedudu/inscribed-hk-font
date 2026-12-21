@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #000000;
+  --bg-elevated: #0a0a0a;
+  --bg-card-1: #262626;
+  --bg-card-2: #1e1e1e;
+  --bg-card-3: #161616;
+  --bg-button: #262626;
+  --bg-button-hover: #333333;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Ink (WCAG AA/AAA verified against #000000 and dark cards) */
+  --text-primary: #f5f5f0;
+  --text-pure: #ffffff;
+  --text-body: #d4d4d8;
+  --text-secondary: #b8b8be;
+  --text-muted: #a1a1aa;
+
+  /* Accent (Neon Sign Vermilion) */
+  --accent-vermilion: #ff5a36;
+  --accent-red: #ff4b53;
+  --accent-soft: rgba(255, 75, 83, 0.16);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-elevated: var(--bg-elevated);
+  --color-card-1: var(--bg-card-1);
+  --color-card-2: var(--bg-card-2);
+  --color-card-3: var(--bg-card-3);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-pure: var(--text-pure);
+  --color-ink-body: var(--text-body);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent-vermilion);
+  --color-accent-red: var(--accent-red);
+  --font-display: "Public Sans", "Noto Sans TC", system-ui, sans-serif;
+  --font-sans: "Public Sans", "Noto Sans TC", system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  font-family: "Public Sans", "Noto Sans TC", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* Guarantee high-contrast defaults on all headings & links */
+h1, h2, h3, h4 {
+  color: var(--text-primary);
+  font-family: "Public Sans", "Noto Sans TC", system-ui, sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background-color: rgba(255, 75, 83, 0.35);
+  color: #ffffff;
+}
+
+/* Subtle editorial film-grain overlay for photo frames */
+.grain-surface {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(255, 75, 83, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Thin vertical Chinese writing feel for neon-sign accents */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5a36;
+}
